@@ -1,0 +1,43 @@
+pipeline {
+    agent any // Specifies that the pipeline can run on any available agent
+
+    stages {
+        stage('Build') {
+            steps {
+                echo 'Starting the Build stage...'
+                // Add your build commands here, e.g.,
+                // sh 'mvn clean install'
+                // sh 'npm install'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo 'Starting the Test stage...'
+                // Add your test commands here, e.g.,
+                // sh 'mvn test'
+                // sh 'npm test'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                echo 'Starting the Deploy stage...'
+                // Add your deployment commands here, e.g.,
+                // sh 'scp target/my-app.jar user@server:/opt/my-app/'
+            }
+        }
+    }
+
+    post { // Actions to run after the pipeline completes
+        always {
+            echo 'Pipeline finished.'
+        }
+        success {
+            echo 'Pipeline completed successfully!'
+        }
+        failure {
+            echo 'Pipeline failed!'
+        }
+    }
+}
